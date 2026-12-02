@@ -1,0 +1,12 @@
+project: savantenvs/StereoPipeline
+target: pcd
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/pcd/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_pcd
+    libfuzzer: true
+    timeout: 10
+    env:
+      PROJ_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/proj
+      GDAL_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/gdal

@@ -1,0 +1,12 @@
+project: savantenvs/StereoPipeline
+target: spot-xml
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/spot-xml/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_spot_xml
+    libfuzzer: true
+    timeout: 10
+    env:
+      PROJ_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/proj
+      GDAL_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/gdal

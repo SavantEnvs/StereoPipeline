@@ -1,0 +1,3 @@
+# Local build outputs of mayhem/build.sh; never part of the image build context.
+mayhem/build/
+mayhem/out/

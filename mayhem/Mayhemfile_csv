@@ -1,0 +1,12 @@
+project: savantenvs/StereoPipeline
+target: csv
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/csv/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_csv
+    libfuzzer: true
+    timeout: 10
+    env:
+      PROJ_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/proj
+      GDAL_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/gdal

@@ -1,0 +1,14 @@
+project: savantenvs/StereoPipeline
+target: csm-json
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/csm-json/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_csm_json
+    libfuzzer: true
+    timeout: 10
+    env:
+      PROJ_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/proj
+      GDAL_DATA: /opt/toolchains/deps/asp_deps-linux_v2/share/gdal
+      CSM_PLUGIN_PATH: /opt/toolchains/deps/asp_deps-linux_v2/lib/csmplugins
+      ISISROOT: /opt/toolchains/deps/asp_deps-linux_v2
